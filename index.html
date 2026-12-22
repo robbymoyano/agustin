@@ -128,6 +128,14 @@ main { flex: 1; display: flex; align-items: center; justify-content: center; pad
 .nombre { font-size: 14cqw; font-weight: bold; color: var(--color); }
 .sonido { font-size: 11cqw; opacity: 0.6; }
 
+/* ---------- Figuras ---------- */
+.figura {
+  width: 62cqw;
+  height: 62cqw;
+  fill: var(--color);
+  animation: saltar 1.6s ease-in-out infinite;
+}
+
 /* ---------- Pantallas angostas (celular) ---------- */
 @media (max-width: 600px) {
   .menu { gap: 0.8rem; padding: 0.6rem 0.8rem; flex-wrap: wrap; }
@@ -201,6 +209,34 @@ var animales = [
   { id: 'rana', nombre: 'Rana', articulo: 'La', emoji: '🐸', color: '#40c057' },
   { id: 'pollito', nombre: 'Pollito', articulo: 'El', emoji: '🐥', color: '#fcc419' },
   { id: 'mono', nombre: 'Mono', articulo: 'El', emoji: '🐵', color: '#9c6644' },
+];
+
+// Cada figura con su dibujo (SVG de 100x100), un color y una frase para escuchar.
+var figuras = [
+  { id: 'circulo', nombre: 'Círculo', articulo: 'El', color: '#ff6b6b',
+    dibujo: '<circle cx="50" cy="50" r="44"/>',
+    frase: 'Es redondo, como una pelota.' },
+  { id: 'cuadrado', nombre: 'Cuadrado', articulo: 'El', color: '#4dabf7',
+    dibujo: '<rect x="10" y="10" width="80" height="80" rx="4"/>',
+    frase: 'Tiene cuatro lados iguales.' },
+  { id: 'triangulo', nombre: 'Triángulo', articulo: 'El', color: '#51cf66',
+    dibujo: '<polygon points="50,8 94,88 6,88"/>',
+    frase: 'Tiene tres lados, como un trozo de pizza.' },
+  { id: 'rectangulo', nombre: 'Rectángulo', articulo: 'El', color: '#ff922b',
+    dibujo: '<rect x="4" y="22" width="92" height="56" rx="4"/>',
+    frase: 'Tiene cuatro lados, como la pantalla de la tele.' },
+  { id: 'estrella', nombre: 'Estrella', articulo: 'La', color: '#fcc419',
+    dibujo: '<polygon points="50,7 61.2,37.6 93.7,38.8 68.1,58.9 77,90.2 50,72 23,90.2 31.9,58.9 6.3,38.8 38.8,37.6"/>',
+    frase: 'Brilla en el cielo de noche.' },
+  { id: 'corazon', nombre: 'Corazón', articulo: 'El', color: '#f06595',
+    dibujo: '<path d="M50 90 C 20 68, 4 48, 4 31 C 4 17, 15 7, 28 7 C 38 7, 46 13, 50 21 C 54 13, 62 7, 72 7 C 85 7, 96 17, 96 31 C 96 48, 80 68, 50 90 Z"/>',
+    frase: 'Es la forma del cariño.' },
+  { id: 'rombo', nombre: 'Rombo', articulo: 'El', color: '#cc5de8',
+    dibujo: '<polygon points="50,4 88,50 50,96 12,50"/>',
+    frase: 'Parece un volantín.' },
+  { id: 'ovalo', nombre: 'Óvalo', articulo: 'El', color: '#20c997',
+    dibujo: '<ellipse cx="50" cy="50" rx="31" ry="45"/>',
+    frase: 'Es redondo y estirado, como un huevo.' },
 ];
 
 // ---------- Voz del navegador ----------
@@ -289,6 +325,16 @@ var secciones = [
       callar();
       detener();
     },
+  },
+  {
+    id: 'figuras', nombre: 'Figuras', icono: '🔷',
+    items: figuras,
+    dibujar: function (f) {
+      return '<svg class="figura" viewBox="0 0 100 100" aria-hidden="true">' + f.dibujo + '</svg>' +
+        '<div class="nombre">' + f.nombre + '</div>';
+    },
+    alActivar: function (f) { decir(f.articulo + ' ' + f.nombre.toLowerCase() + '. ' + f.frase); },
+    alSalir: callar,
   },
 ];
 
